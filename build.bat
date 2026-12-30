@@ -1,3 +1,5 @@
+rem Vulcan AI Build Model
+
 @echo off
 echo building...
 
