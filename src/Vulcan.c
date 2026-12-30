@@ -3,6 +3,32 @@
 
 #include <stdlib.h>
 #include <string.h>
+#include <stdint.h>
+#include <time.h>
+
+uint32_t Vulcan_RandRaw(){
+    uint32_t x = (uint32_t)time(null);
+
+    if (x == 0) x = 544;
+
+    x ^= x << 13;
+    x ^= x >> 17;
+    x ^= x << 5;
+
+    return x;
+}
+int Vulcan_RandI(int min, int max){
+    int range = max - min + 1;
+    return (min + ((int)Vulcan_RandRaw() % range));
+}
+float Vulcan_RandF(float min, float max){
+    float normal = (float)Vulcan_RandRaw() / UINT32_MAX;
+    return min + normal * (max - min);
+}
+double Vulcan_RandD(double min, double max){
+    double normal = (double)Vulcan_RandRaw() / UINT32_MAX;
+    return min + normal * (max - min);
+}
 
 char *Vulcan_StringDup(const char* Target){
     if (!Target) return null;

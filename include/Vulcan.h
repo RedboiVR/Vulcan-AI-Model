@@ -6,6 +6,10 @@
 
 #define null NULL // NULL is too loud :(
 
+int Vulcan_RandI(int min, int max);
+float Vulcan_RandF(float min, float max);
+double Vulcan_RandD(double min, double max);
+
 #define VULCAN_MAJOR 0
 #define VULCAN_MINOR 1
 #define VULCAN_PATCH 0

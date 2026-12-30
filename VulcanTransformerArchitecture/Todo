@@ -1,0 +1,10 @@
+Mandatory
+[] VTA_LinearForward()	        Perform the linear transformation.
+[x] VTA_LinearSet()	            Set weights or biases.
+[x] VTA_LinearGet()	            Retrieve weights or biases.
+
+Optional
+[x] VTA_LinearReset()	        Reset parameters to their initial state.
+[x] VTA_LinearInit()	        Initialize weights using an initialization strategy.
+[x] VTA_LinearGetInputSize()	Get the input feature count.
+[x] VTA_LinearGetOutputSize()	Get the output feature count.

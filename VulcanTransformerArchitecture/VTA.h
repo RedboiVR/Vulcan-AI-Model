@@ -9,6 +9,11 @@
 #include <math.h>
 #include "../include/Vulcan.h"
 
+/*
+    This is VTA_Conf declaration.
+    Implementation can be found in VTA_Conf.c
+*/
+
 typedef struct VTAModel VTAModel;
 
 typedef float VTA_Float;
@@ -41,6 +46,11 @@ size_t VTA_GetConfParam(const VTA_Conf *Config, VTA_ConfParam Param);
 
 bool VTA_SetConfParam(VTA_Conf *Config, VTA_ConfParam Param, size_t Value);
 VTA_Conf VTA_ConfDupe(const VTA_Conf *Target);
+
+/*
+    This is VTA_Tensor declaration.
+    Implementation can be found in VTA_Tensor.c
+*/
 
 typedef struct {
     VTA_Float *Data;
@@ -89,5 +99,33 @@ VTA_Tensor *VTA_TensorTranspose(const VTA_Tensor *Tensor, const size_t *Axes);
 
 VTA_Tensor *VTA_TensorMatMul2D(const VTA_Tensor *A, const VTA_Tensor *B);
 VTA_Tensor *VTA_TensorMatMul(const VTA_Tensor *A, const VTA_Tensor *B);
+
+/*
+    This is VTA_Linear declaration.
+    Implementation can be found in VTA_Linear.c
+*/
+
+// we ain't out of the VTA_Tensor water yet...
+typedef struct {
+    VTA_Tensor *Weights;
+    VTA_Tensor *Bias;
+} VTA_Linear;
+
+VTA_Linear *VTA_LinearCreate(size_t Inputs, size_t Outputs);
+void VTA_LinearKill(VTA_Linear *Linear);
+
+bool VTA_LinearReset(VTA_Linear *Linear);
+bool VTA_LinearInit(VTA_Linear *Linear);
+
+size_t VTA_LinearGetInputSize(const VTA_Linear *Linear);
+size_t VTA_LinearGetOutputSize(const VTA_Linear *Linear);
+
+typedef enum {
+    VTA_Linear_Bias,
+    VTA_Linear_Weights
+} VTA_LinearType;
+
+const VTA_Tensor *VTA_LinearGet(VTA_Linear *Linear, VTA_LinearType Type);
+bool VTA_LinearSet(VTA_Linear *Linear, VTA_LinearType Type, const VTA_Tensor *Tensor);
 
 #endif

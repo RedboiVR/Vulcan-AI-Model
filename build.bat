@@ -1,16 +1,19 @@
-rem Vulcan AI Build Model
-
 @echo off
-echo building...
+type t_ban.txt
+echo.
+echo                    BUILD SYSTEM
+echo --------------------------------------------------
+echo Building Vulcan...
 
-gcc -std=c17 -Wall -Wextra -pedantic src/vulcan_matmul_test.c src/Vulcan.c src/VTA.c -o Vulcan.exe
+gcc -std=c17 -Wall -Wextra -pedantic src/VulcanMain.c src/Vulcan.c VulcanTransformerArchitecture/VTA_Conf.c VulcanTransformerArchitecture/VTA_Tensor.c -o Vulcan.exe
 
 if errorlevel 1 (
     echo.
-    echo build failed!
+    echo Build Failed.
+    pause
     exit /b 1
 )
 
 echo.
-echo build success!
+echo Build Successful.
 pause
