@@ -1,0 +1,93 @@
+#ifndef VTA_H
+#define VTA_H
+
+#include <stdbool.h>
+#include <stdint.h>
+#include <string.h>
+#include <stdlib.h>
+#include <stddef.h>
+#include <math.h>
+#include "../include/Vulcan.h"
+
+typedef struct VTAModel VTAModel;
+
+typedef float VTA_Float;
+
+typedef struct {
+    size_t VocabularySize;
+    size_t EmbedSize;
+    size_t AttentionHeads;
+    size_t TransformerLayers;
+    size_t ContextLen;
+} VTA_Conf;
+
+VTAModel *VTA_Create(const VTA_Conf *Config);
+void VTA_Kill(VTAModel *Model);
+
+bool VTA_IsInit(VTAModel *Model);
+
+bool VTA_ConfValidate(const VTA_Conf *Configuration);
+
+VTA_Conf VTA_GetConfiguration(const VTAModel *Model);
+
+typedef enum VTA_ConfParam {
+    VTA_CONF_VOCABULARY_SIZE,
+    VTA_CONF_EMBED_SIZE,
+    VTA_CONF_ATTENTION_HEADS,
+    VTA_CONF_TRANSFORMER_LAYERS,
+    VTA_CONF_CONTEXT_LEN
+} VTA_ConfParam;
+size_t VTA_GetConfParam(const VTA_Conf *Config, VTA_ConfParam Param);
+
+bool VTA_SetConfParam(VTA_Conf *Config, VTA_ConfParam Param, size_t Value);
+VTA_Conf VTA_ConfDupe(const VTA_Conf *Target);
+
+typedef struct {
+    VTA_Float *Data;
+    size_t Dimensions;
+    size_t *PerDimension;
+} VTA_Tensor;
+
+VTA_Tensor *VTA_TensorCreate(size_t Dimensions, const size_t *PerDimension);
+void VTA_TensorKill(VTA_Tensor *Tensor);
+
+size_t VTA_TensorGetElementCount(const VTA_Tensor *Tensor);
+
+bool VTA_TensorGet(const VTA_Tensor *Tensor, const size_t *Coords, VTA_Float *OutVal);
+bool VTA_TensorSet(VTA_Tensor *Tensor, const size_t *Coords, VTA_Float Value);
+
+VTA_Tensor *VTA_TensorDupe(const VTA_Tensor *Tensor);
+
+VTA_Tensor *VTA_TensorAdd(
+    const VTA_Tensor *A,
+    const VTA_Tensor *B
+);
+VTA_Tensor *VTA_TensorSub(
+    const VTA_Tensor *A,
+    const VTA_Tensor *B
+);
+VTA_Tensor *VTA_TensorMul(
+    const VTA_Tensor *A,
+    const VTA_Tensor *B
+);
+VTA_Tensor *VTA_TensorDiv(
+    const VTA_Tensor *A,
+    const VTA_Tensor *B
+);
+VTA_Tensor *VTA_TensorScl(const VTA_Tensor *Tensor, VTA_Float Scalar);
+bool VTA_TensorSum(const VTA_Tensor *Tensor, VTA_Float *Out);
+bool VTA_TensorReshape(VTA_Tensor *Tensor, size_t Dimensions, const size_t *PerDimension);
+
+bool VTA_TensorFill(VTA_Tensor *Tensor, VTA_Float Value);
+VTA_Float VTA_TensorMean(const VTA_Tensor *Tensor);
+
+bool VTA_TensorCopyOver(VTA_Tensor *Target, const VTA_Tensor *Source);
+
+VTA_Tensor *VTA_TensorSoftmax(const VTA_Tensor *Tensor);
+
+VTA_Tensor *VTA_TensorTranspose(const VTA_Tensor *Tensor, const size_t *Axes);
+
+VTA_Tensor *VTA_TensorMatMul2D(const VTA_Tensor *A, const VTA_Tensor *B);
+VTA_Tensor *VTA_TensorMatMul(const VTA_Tensor *A, const VTA_Tensor *B);
+
+#endif
