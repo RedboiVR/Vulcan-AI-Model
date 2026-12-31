@@ -128,4 +128,6 @@ typedef enum {
 const VTA_Tensor *VTA_LinearGet(VTA_Linear *Linear, VTA_LinearType Type);
 bool VTA_LinearSet(VTA_Linear *Linear, VTA_LinearType Type, const VTA_Tensor *Tensor);
 
+bool VTA_LinearForward(VTA_Linear *Linear, const VTA_Tensor *Input, VTA_Tensor *Output);
+
 #endif

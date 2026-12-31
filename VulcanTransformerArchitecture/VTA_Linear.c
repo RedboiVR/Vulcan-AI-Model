@@ -98,3 +98,71 @@ bool VTA_LinearSet(VTA_Linear *Linear, VTA_LinearType Type, const VTA_Tensor *Te
     if (Type == VTA_Linear_Weights) return VTA_TensorCopyOver(Linear->Weights, Tensor); else
     return false;
 }
+
+// todo
+/*
+    pointer validation
+    dimension validation
+    element overflow validation
+*/
+bool VTA_LinearForward(VTA_Linear *Linear, const VTA_Tensor *Input, VTA_Tensor *Output){
+    // THERES SO MANY BOOLEAN CHECKS WHAT THE FUCK
+    if (!Linear) return false;
+    if (!Input) return false;
+    if (!Output) return false;
+    if ((!Linear->Weights) || (!Linear->Bias)) return false;
+    if (!(Input->Data && Input->PerDimension)) return false;
+    if (!(Output->Data && Output->PerDimension)) return false;
+    if (!
+        ((Linear->Bias->Data && Linear->Bias->PerDimension) &&
+        (Linear->Weights->Data && Linear->Weights->PerDimension))
+    ) return false;
+    if (Output->Dimensions == 0) return false;
+    if (Input->Dimensions == 0) return false;
+    if (Linear->Weights->Dimensions != 2) return false; 
+    if (Linear->Bias->Dimensions != 1) return false;
+    for (size_t i=0; i<Input->Dimensions; i++) {
+        if (Input->PerDimension[i] == 0) return false;
+    }
+    for (size_t i=0; i<Output->Dimensions; i++) {
+        if (Output->PerDimension[i] == 0) return false;
+    }
+    for (size_t i=0; i<Linear->Weights->Dimensions; i++) {
+        if (Linear->Weights->PerDimension[i] == 0) return false;
+    }
+    for (size_t i=0; i<Linear->Bias->Dimensions; i++) {
+        if (Linear->Bias->PerDimension[i] == 0) return false;
+    }
+    if (Input->PerDimension[Input->Dimensions-1] != Linear->Weights->PerDimension[0]) return false;
+    if (Linear->Bias->PerDimension[0] != Linear->Weights->PerDimension[1]) return false;
+    if (!(
+        Output->Dimensions == Input->Dimensions &&
+        Output->PerDimension[Output->Dimensions-1] == Linear->Weights->PerDimension[1]
+    )) return false;
+    for (size_t i = 0; i < Input->Dimensions - 1; i++){
+        if (Output->PerDimension[i] != Input->PerDimension[i])
+            return false;
+    }
+    size_t Positions = 1;
+    for (size_t i=0; i<Input->Dimensions-1; i++){
+        if (Positions > SIZE_MAX / Input->PerDimension[i]) return false;
+        Positions *= Input->PerDimension[i];
+    }
+    size_t Ins = Linear->Weights->PerDimension[0];
+    if (Positions > SIZE_MAX / Ins) return false;
+    size_t Outs = Linear->Weights->PerDimension[1];
+    if (Positions > SIZE_MAX / Outs) return false;
+    if (Ins > SIZE_MAX / Outs) return false;
+    for (size_t p=0; p<Positions; p++){
+        for (size_t j = 0; j < Outs; j++){
+            VTA_Float Sum = 0.0f;
+            for (size_t k=0; k<Ins; k++){
+                Sum += Input->Data[p * Ins + k] *
+                       Linear->Weights->Data[k * Outs + j];
+            } // holy fuck.
+            Sum += Linear->Bias->Data[j];
+            Output->Data[p * Outs + j] = Sum;
+        } // oh my god its still going
+    } // almost... there...
+    return true;
+} // i don't wanna do that again.
