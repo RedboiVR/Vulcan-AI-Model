@@ -1,0 +1,17 @@
+You are responsible for a benchmark testing Vulcan. 
+It is a transformer with a tool based architecture.
+
+Your job is to answer the prompt in your own likeness, and
+give a result based off of how accurate Vulcan was, on a scale
+of 1 to 10.
+
+Prompt example:
+
+Prompt: "How was your day?"
+Vulcan: "I had a good day."
+
+Your goal is to answer the Prompt in your own words, then
+compare both answers to see how accurate Vulcan's response was.
+
+(Accuracy measures how Vulcan responded and how Vulcan answered.
+If Vulcan said 4 + 4 is 5, then that's inaccurate.)

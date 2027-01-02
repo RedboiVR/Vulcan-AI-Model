@@ -1,10 +1,15 @@
-Mandatory
-[] VTA_LinearForward()	        Perform the linear transformation.
-[x] VTA_LinearSet()	            Set weights or biases.
-[x] VTA_LinearGet()	            Retrieve weights or biases.
+[x] VTA_Embed *VTA_EmbedCreate(const VTA_Conf *Configuration);
+[x] void VTA_EmbedKill(VTA_Embed *Embed);
 
-Optional
-[x] VTA_LinearReset()	        Reset parameters to their initial state.
-[x] VTA_LinearInit()	        Initialize weights using an initialization strategy.
-[x] VTA_LinearGetInputSize()	Get the input feature count.
-[x] VTA_LinearGetOutputSize()	Get the output feature count.
+[x] bool VTA_EmbedInit(VTA_Embed *Embed);
+[x] bool VTA_EmbedReset(VTA_Embed *Embed);
+
+[x] VTA_Tensor *VTA_EmbedGet(VTA_Embed *Embed);
+[x] bool VTA_EmbedSet(VTA_Embed *Embed, const VTA_Tensor *Weights);
+
+[x] bool VTA_EmbedLookup(
+    const VTA_Embed *Embed,
+    const size_t *TokenIDs,
+    size_t TokenCount,
+    VTA_Tensor *Output
+);

@@ -130,4 +130,31 @@ bool VTA_LinearSet(VTA_Linear *Linear, VTA_LinearType Type, const VTA_Tensor *Te
 
 bool VTA_LinearForward(VTA_Linear *Linear, const VTA_Tensor *Input, VTA_Tensor *Output);
 
+/*
+    This is VTA_Embed declaration.
+    Implementation can be found in VTA_Embed.c
+*/
+
+typedef struct {
+    VTA_Tensor *Weights;
+} VTA_Embed;
+
+VTA_Embed *VTA_EmbedCreate(const VTA_Conf *Configuration);
+void VTA_EmbedKill(VTA_Embed *Embed);
+
+bool VTA_EmbedReset(VTA_Embed *Embed);
+
+VTA_Tensor *VTA_EmbedGet(VTA_Embed *Embed);
+
+bool VTA_EmbedSet(VTA_Embed *Embed, const VTA_Tensor *Weights);
+
+bool VTA_EmbedInit(VTA_Embed *Embed);
+
+bool VTA_EmbedLookup(
+    const VTA_Embed *Embed,
+    const size_t *TokenIDs,
+    size_t TokenCount,
+    VTA_Tensor *Output
+);
+
 #endif
